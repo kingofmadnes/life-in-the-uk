@@ -82,7 +82,7 @@ export default function PrivacyPolicy({ onBack }) {
 
         <section>
           <h2>Contact</h2>
-          <p>Questions? Email: <a href="mailto:mohamedrebah1995@gmail.com">mohamedrebah1995@gmail.com</a></p>
+          <p>Questions? Email: <a href="mailto:contact.morebah@gmail.com">contact.morebah@gmail.com</a></p>
         </section>
       </div>
     </div>
