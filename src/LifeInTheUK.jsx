@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo, useContext, createContext 
 import { hasBundle, loadBundle } from "./qtrans/index.js";
 import { hasNotesBundle, loadNotesBundle } from "./notes/index.js";
 import { VARIANT_Q } from "./questionVariants/index.js";
+import { Capacitor } from "@capacitor/core";
 import { auth } from "./firebase.js";
 import { useEntitlement } from "./entitlement.js";
 import { restore as storeRestore } from "./storekit.js";
@@ -593,7 +594,7 @@ T.en = {
   pwBuy: "Unlock for {p}", pwBuying: "Just a moment…",
   pwTerms: "One payment of {p}.",
   pwRestore: "Restore purchase", pwNotNow: "Not now",
-  pwFail: "That didn't go through. You have not been charged.", pwNone: "No previous purchase found on this Apple ID.",
+  pwFail: "That didn't go through. You have not been charged.", pwNone: "No previous purchase found on this Apple ID.", pwNoneG: "No previous purchase found on this Google account.",
   pwPending: "Waiting for approval. The path unlocks as soon as it comes through.",
   pwNoPrice: "Price unavailable, please try again later.", pwRetry: "Try again",
   pwOwned: "Unlocked. Path open, ads removed. Thank you.",
@@ -679,7 +680,7 @@ T.hi = {
   pwBuy: "{p} में अनलॉक करें", pwBuying: "एक क्षण…",
   pwTerms: "एक बार का भुगतान {p}।",
   pwRestore: "खरीद बहाल करें", pwNotNow: "अभी नहीं",
-  pwFail: "यह पूरा नहीं हो सका। आपसे कोई शुल्क नहीं लिया गया।", pwNone: "इस Apple ID पर कोई पिछली खरीद नहीं मिली।",
+  pwFail: "यह पूरा नहीं हो सका। आपसे कोई शुल्क नहीं लिया गया।", pwNone: "इस Apple ID पर कोई पिछली खरीद नहीं मिली।", pwNoneG: "इस Google खाते पर कोई पिछली खरीद नहीं मिली।",
   pwPending: "स्वीकृति की प्रतीक्षा है। मंज़ूरी मिलते ही पथ खुल जाएगा।",
   pwNoPrice: "कीमत उपलब्ध नहीं है, कृपया बाद में फिर से कोशिश करें।", pwRetry: "फिर से कोशिश करें",
   pwOwned: "अनलॉक हो गया। पथ खुला है, विज्ञापन हटे हैं। धन्यवाद।",
@@ -765,7 +766,7 @@ T.ur = {
   pwBuy: "{p} میں کھولیں", pwBuying: "ایک لمحہ…",
   pwTerms: "ایک بار کی ادائیگی {p}۔",
   pwRestore: "خریداری بحال کریں", pwNotNow: "ابھی نہیں",
-  pwFail: "یہ مکمل نہیں ہو سکا۔ آپ سے کوئی رقم نہیں لی گئی۔", pwNone: "اس Apple ID پر کوئی پچھلی خریداری نہیں ملی۔",
+  pwFail: "یہ مکمل نہیں ہو سکا۔ آپ سے کوئی رقم نہیں لی گئی۔", pwNone: "اس Apple ID پر کوئی پچھلی خریداری نہیں ملی۔", pwNoneG: "اس Google اکاؤنٹ پر کوئی پچھلی خریداری نہیں ملی۔",
   pwPending: "منظوری کی انتظار ہے۔ راستہ فوری طور پر ان لاک ہو جائے گا۔",
   pwNoPrice: "قیمت دستیاب نہیں، براہ کرم بعد میں دوبارہ کوشش کریں۔", pwRetry: "دوبارہ کوشش کریں",
   pwOwned: "کھل گیا۔ راستہ کھلا ہے، اشتہارات ہٹ گئے ہیں۔ شکریہ۔",
@@ -851,7 +852,7 @@ T.pa = {
   pwBuy: "{p} ਵਿੱਚ ਅਨਲੌਕ ਕਰੋ", pwBuying: "ਇੱਕ ਪਲ…",
   pwTerms: "ਇੱਕ ਵਾਰ ਦਾ ਭੁਗਤਾਨ {p}।",
   pwRestore: "ਖ਼ਰੀਦ ਬਹਾਲ ਕਰੋ", pwNotNow: "ਹੁਣੇ ਨਹੀਂ",
-  pwFail: "ਇਹ ਪੂਰਾ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਤੁਹਾਡੇ ਤੋਂ ਕੋਈ ਪੈਸਾ ਨਹੀਂ ਲਿਆ ਗਿਆ।", pwNone: "ਇਸ Apple ID ਉੱਤੇ ਕੋਈ ਪਿਛਲੀ ਖ਼ਰੀਦ ਨਹੀਂ ਮਿਲੀ।",
+  pwFail: "ਇਹ ਪੂਰਾ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਤੁਹਾਡੇ ਤੋਂ ਕੋਈ ਪੈਸਾ ਨਹੀਂ ਲਿਆ ਗਿਆ।", pwNone: "ਇਸ Apple ID ਉੱਤੇ ਕੋਈ ਪਿਛਲੀ ਖ਼ਰੀਦ ਨਹੀਂ ਮਿਲੀ।", pwNoneG: "ਇਸ Google ਖਾਤੇ ਉੱਤੇ ਕੋਈ ਪਿਛਲੀ ਖ਼ਰੀਦ ਨਹੀਂ ਮਿਲੀ।",
   pwPending: "ਮਨਜ਼ੂਰੀ ਦੀ ਉਡੀਕ ਹੈ। ਮਨਜ਼ੂਰੀ ਮਿਲਦੇ ਹੀ ਰਾਹ ਖੁੱਲ੍ਹ ਜਾਵੇਗੀ।",
   pwNoPrice: "ਕੀਮਤ ਉਪਲਬਧ ਨਹੀਂ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।", pwRetry: "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
   pwOwned: "ਅਨਲੌਕ ਹੋ ਗਿਆ। ਰਸਤਾ ਖੁੱਲ੍ਹਾ ਹੈ, ਇਸ਼ਤਿਹਾਰ ਹਟ ਗਏ ਹਨ। ਧੰਨਵਾਦ।",
@@ -937,7 +938,7 @@ T.bn = {
   pwBuy: "{p}-এ আনলক করুন", pwBuying: "একটু সময়…",
   pwTerms: "একবারের পেমেন্ট {p}।",
   pwRestore: "ক্রয় পুনরুদ্ধার করুন", pwNotNow: "এখন নয়",
-  pwFail: "এটি সম্পন্ন হয়নি। আপনার কাছ থেকে কোনো চার্জ নেওয়া হয়নি।", pwNone: "এই Apple ID-তে কোনো পূর্ববর্তী ক্রয় পাওয়া যায়নি।",
+  pwFail: "এটি সম্পন্ন হয়নি। আপনার কাছ থেকে কোনো চার্জ নেওয়া হয়নি।", pwNone: "এই Apple ID-তে কোনো পূর্ববর্তী ক্রয় পাওয়া যায়নি।", pwNoneG: "এই Google অ্যাকাউন্টে কোনো পূর্ববর্তী ক্রয় পাওয়া যায়নি।",
   pwPending: "অনুমোদনের অপেক্ষায়। অনুমোদন আসার সাথে সাথে পথটি আনলক হবে।",
   pwNoPrice: "দাম পাওয়া যাচ্ছে না, অনুগ্রহ করে পরে আবার চেষ্টা করুন।", pwRetry: "আবার চেষ্টা করুন",
   pwOwned: "আনলক হয়েছে। পথ খোলা, বিজ্ঞাপন সরানো হয়েছে। ধন্যবাদ।",
@@ -1023,7 +1024,7 @@ T.ar = {
   pwBuy: "افتح مقابل {p}", pwBuying: "لحظة…",
   pwTerms: "دفعة واحدة بقيمة {p}.",
   pwRestore: "استعادة الشراء", pwNotNow: "ليس الآن",
-  pwFail: "لم تكتمل العملية. لم يتم خصم أي مبلغ منك.", pwNone: "لم يتم العثور على عملية شراء سابقة على معرف Apple هذا.",
+  pwFail: "لم تكتمل العملية. لم يتم خصم أي مبلغ منك.", pwNone: "لم يتم العثور على عملية شراء سابقة على معرف Apple هذا.", pwNoneG: "لم يتم العثور على عملية شراء سابقة على حساب Google هذا.",
   pwPending: "في انتظار الموافقة. سيتم فتح المسار بمجرد موافقته.",
   pwNoPrice: "السعر غير متاح، يرجى المحاولة مرة أخرى لاحقًا.", pwRetry: "حاول مرة أخرى",
   pwOwned: "تم الفتح. المسار مفتوح والإعلانات مُزالة. شكرًا لك.",
@@ -1109,7 +1110,7 @@ T.ro = {
   pwBuy: "Deblochează pentru {p}", pwBuying: "O clipă…",
   pwTerms: "Plată unică de {p}.",
   pwRestore: "Restaurează achiziția", pwNotNow: "Nu acum",
-  pwFail: "Nu s-a finalizat. Nu ai fost taxat.", pwNone: "Nu s-a găsit nicio achiziție anterioară pe acest ID Apple.",
+  pwFail: "Nu s-a finalizat. Nu ai fost taxat.", pwNone: "Nu s-a găsit nicio achiziție anterioară pe acest ID Apple.", pwNoneG: "Nu s-a găsit nicio achiziție anterioară pe acest cont Google.",
   pwPending: "Aşteptăm aprobarea. Calea se va debloca imediat ce va fi aprobată.",
   pwNoPrice: "Prețul nu este disponibil, încearcă din nou mai târziu.", pwRetry: "Încearcă din nou",
   pwOwned: "Deblocat. Traseul e deschis, reclamele au dispărut. Mulțumim.",
@@ -1195,7 +1196,7 @@ T.pl = {
   pwBuy: "Odblokuj za {p}", pwBuying: "Chwileczkę…",
   pwTerms: "Jednorazowa płatność {p}.",
   pwRestore: "Przywróć zakup", pwNotNow: "Nie teraz",
-  pwFail: "Nie udało się sfinalizować. Nie zostałeś obciążony opłatą.", pwNone: "Nie znaleziono wcześniejszego zakupu na tym Apple ID.",
+  pwFail: "Nie udało się sfinalizować. Nie zostałeś obciążony opłatą.", pwNone: "Nie znaleziono wcześniejszego zakupu na tym Apple ID.", pwNoneG: "Nie znaleziono wcześniejszego zakupu na tym koncie Google.",
   pwPending: "Oczekiwanie na zatwierdzenie. Ścieżka zostanie odblokowana zaraz po zatwierdzeniu.",
   pwNoPrice: "Cena niedostępna, spróbuj ponownie później.", pwRetry: "Spróbuj ponownie",
   pwOwned: "Odblokowano. Ścieżka otwarta, reklamy usunięte. Dziękujemy.",
@@ -1281,7 +1282,7 @@ T.it = {
   pwBuy: "Sblocca per {p}", pwBuying: "Un attimo…",
   pwTerms: "Un unico pagamento di {p}.",
   pwRestore: "Ripristina acquisto", pwNotNow: "Non ora",
-  pwFail: "Non è andato a buon fine. Non ti è stato addebitato nulla.", pwNone: "Nessun acquisto precedente trovato su questo ID Apple.",
+  pwFail: "Non è andato a buon fine. Non ti è stato addebitato nulla.", pwNone: "Nessun acquisto precedente trovato su questo ID Apple.", pwNoneG: "Nessun acquisto precedente trovato su questo account Google.",
   pwPending: "In attesa di approvazione. Il percorso si sbloccherà non appena approvato.",
   pwNoPrice: "Prezzo non disponibile, riprova più tardi.", pwRetry: "Riprova",
   pwOwned: "Sbloccato. Percorso aperto, pubblicità rimosse. Grazie.",
@@ -1367,7 +1368,7 @@ T.pt = {
   pwBuy: "Desbloquear por {p}", pwBuying: "Um momento…",
   pwTerms: "Pagamento único de {p}.",
   pwRestore: "Restaurar compra", pwNotNow: "Agora não",
-  pwFail: "Não foi concluído. Não foi cobrado.", pwNone: "Nenhuma compra anterior encontrada neste Apple ID.",
+  pwFail: "Não foi concluído. Não foi cobrado.", pwNone: "Nenhuma compra anterior encontrada neste Apple ID.", pwNoneG: "Nenhuma compra anterior encontrada nesta conta Google.",
   pwPending: "Aguardando aprovação. O caminho será desbloqueado assim que for aprovado.",
   pwNoPrice: "Preço indisponível, tente novamente mais tarde.", pwRetry: "Tentar novamente",
   pwOwned: "Desbloqueado. Percurso aberto, anúncios removidos. Obrigado.",
@@ -1453,7 +1454,7 @@ T.gu = {
   pwBuy: "{p}માં અનલૉક કરો", pwBuying: "એક ક્ષણ…",
   pwTerms: "એકવારની ચુકવણી {p}.",
   pwRestore: "ખરીદી પુનઃસ્થાપિત કરો", pwNotNow: "અત્યારે નહીં",
-  pwFail: "આ પૂર્ણ થઈ શક્યું નહીં। તમારી પાસેથી કોઈ ચાર્જ લેવામાં આવ્યો નથી।", pwNone: "આ Apple ID પર કોઈ અગાઉની ખરીદી મળી નથી।",
+  pwFail: "આ પૂર્ણ થઈ શક્યું નહીં। તમારી પાસેથી કોઈ ચાર્જ લેવામાં આવ્યો નથી।", pwNone: "આ Apple ID પર કોઈ અગાઉની ખરીદી મળી નથી।", pwNoneG: "આ Google એકાઉન્ટ પર કોઈ અગાઉની ખરીદી મળી નથી।",
   pwPending: "મંજૂરીની રાહ જોવાઈ રહી છે। મંજૂરી મળતાં જ પાથ અનલૉક થશે।",
   pwNoPrice: "કિંમત ઉપલબ્ધ નથી, કૃપા કરીને પછીથી ફરી પ્રયાસ કરો.", pwRetry: "ફરી પ્રયાસ કરો",
   pwOwned: "અનલૉક થયું. પાથ ખુલ્લો છે, જાહેરાતો દૂર છે. આભાર.",
@@ -1539,7 +1540,7 @@ T.ta = {
   pwBuy: "{p} விலையில் திறக்கவும்", pwBuying: "ஒரு கணம்…",
   pwTerms: "ஒரே கட்டணம் {p}.",
   pwRestore: "கொள்முதலை மீட்டெடுக்கவும்", pwNotNow: "இப்போது வேண்டாம்",
-  pwFail: "இது முடிக்கப்படவில்லை. உங்களிடமிருந்து கட்டணம் வசூலிக்கப்படவில்லை.", pwNone: "இந்த Apple ID-யில் முந்தைய கொள்முதல் எதுவும் கிடைக்கவில்லை.",
+  pwFail: "இது முடிக்கப்படவில்லை. உங்களிடமிருந்து கட்டணம் வசூலிக்கப்படவில்லை.", pwNone: "இந்த Apple ID-யில் முந்தைய கொள்முதல் எதுவும் கிடைக்கவில்லை.", pwNoneG: "இந்த Google கணக்கில் முந்தைய கொள்முதல் எதுவும் கிடைக்கவில்லை.",
   pwPending: "ஒப்புதலுக்காக காத்திருக்கிறது. ஒப்புதல் வந்ததுமே பாதை திறக்கப்படும்.",
   pwNoPrice: "விலை கிடைக்கவில்லை, பின்னர் மீண்டும் முயற்சிக்கவும்.", pwRetry: "மீண்டும் முயற்சிக்கவும்",
   pwOwned: "திறக்கப்பட்டது. பாதை திறந்துள்ளது, விளம்பரங்கள் நீக்கப்பட்டுள்ளன. நன்றி.",
@@ -1625,7 +1626,7 @@ T.fa = {
   pwBuy: "باز کردن قفل با {p}", pwBuying: "لحظه‌ای…",
   pwTerms: "یک پرداخت {p}.",
   pwRestore: "بازیابی خرید", pwNotNow: "الان نه",
-  pwFail: "این کار انجام نشد. هزینه‌ای از شما دریافت نشد.", pwNone: "هیچ خرید قبلی در این شناسه اپل یافت نشد.",
+  pwFail: "این کار انجام نشد. هزینه‌ای از شما دریافت نشد.", pwNone: "هیچ خرید قبلی در این شناسه اپل یافت نشد.", pwNoneG: "هیچ خرید قبلی در این حساب Google یافت نشد.",
   pwPending: "در انتظار تایید. مسیر به محض تایید باز خواهد شد.",
   pwNoPrice: "قیمت در دسترس نیست، لطفاً بعداً دوباره امتحان کنید.", pwRetry: "دوباره امتحان کنید",
   pwOwned: "باز شد. مسیر باز است و تبلیغات حذف شده‌اند. متشکریم.",
@@ -1711,7 +1712,7 @@ T.zh = {
   pwBuy: "以 {p} 解锁", pwBuying: "请稍候…",
   pwTerms: "一次性支付 {p}。",
   pwRestore: "恢复购买", pwNotNow: "暂不",
-  pwFail: "未能完成。未向您收费。", pwNone: "在此Apple ID上未找到以前的购买记录。",
+  pwFail: "未能完成。未向您收费。", pwNone: "在此Apple ID上未找到以前的购买记录。", pwNoneG: "在此Google帐号上未找到以前的购买记录。",
   pwPending: "等待批准。批准后路径将立即解锁。",
   pwNoPrice: "价格暂不可用，请稍后再试。", pwRetry: "重试",
   pwOwned: "已解锁。学习路径已开放，广告已去除。谢谢。",
@@ -1797,7 +1798,7 @@ T.tl = {
   pwBuy: "I-unlock sa {p}", pwBuying: "Sandali lang…",
   pwTerms: "Isang beses na bayad na {p}.",
   pwRestore: "Ibalik ang binili", pwNotNow: "Hindi muna",
-  pwFail: "Hindi natuloy. Hindi ka sinisingil.", pwNone: "Walang nakitang naunang binili sa Apple ID na ito.",
+  pwFail: "Hindi natuloy. Hindi ka sinisingil.", pwNone: "Walang nakitang naunang binili sa Apple ID na ito.", pwNoneG: "Walang nakitang naunang binili sa Google account na ito.",
   pwPending: "Naghihintay ng pag-apruba. Mabubuksan ang landas sa sandaling maaprubahan.",
   pwNoPrice: "Hindi available ang presyo, pakisubukang muli mamaya.", pwRetry: "Subukang muli",
   pwOwned: "Na-unlock na. Bukas na ang path, wala nang ads. Salamat.",
@@ -3828,6 +3829,10 @@ function TestDay() {
    the unlock should be able to see that they do.
 
    Renders nothing on the web, where there is nothing to buy. */
+/* "No purchase found on this Apple ID" / "...Google account": the store
+   that answered decides which. */
+const NONE_KEY = Capacitor.getPlatform() === "android" ? "pwNoneG" : "pwNone";
+
 function Purchase({ ent, onUnlock }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
@@ -3839,7 +3844,7 @@ function Purchase({ ent, onUnlock }) {
     setMsg("");
     const { owned } = await storeRestore();
     if (owned) await ent.refresh();
-    else setMsg(t("pwNone"));
+    else setMsg(t(NONE_KEY));
     setBusy(false);
   };
 

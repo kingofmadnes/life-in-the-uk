@@ -6,7 +6,7 @@
    requestTracking below); the SDK itself, and every ad, are only
    reached in the free tier. See entitlement.js.
 
-   Order of operations on iOS matters and is not optional:
+   Order of operations matters and is not optional (step 2 is iOS only):
 
      1. UMP consent form  (UK GDPR — our audience is UK residents)
      2. App Tracking Transparency prompt
@@ -27,7 +27,10 @@ const isNative = Capacitor.isNativePlatform();
    ios/debug.xcconfig sets for the Debug configuration only, so an
    Archive (Release) is always live and an Xcode run is always test.
 
-   The app id that goes with the real units is in
+   On Android the same flag comes from the APK's debuggable bit, so
+   a debug build is test and a signed release is live.
+
+   The iOS app id that goes with the real units is in
    ios/App/App/Info.plist under GADApplicationIdentifier; keep the
    three in step. Never tap a live ad on your own device. */
 const LIVE = !Capacitor.DEBUG;
@@ -37,10 +40,23 @@ const TEST = {
   interstitial: "ca-app-pub-3940256099942544/4411468910",
 };
 
-const REAL = {
-  banner: "ca-app-pub-3527173535512943/7972536850",
-  interstitial: "ca-app-pub-3527173535512943/5269070634",
+/* Live units, one set per platform. AdMob ties every unit to one app,
+   and the iOS and Android apps are separate AdMob apps, so the iOS ids
+   must never be served on Android. An empty set falls back to TEST
+   below, which is where Android sits until its own units exist. */
+const REAL_BY_PLATFORM = {
+  ios: {
+    banner: "ca-app-pub-3527173535512943/7972536850",
+    interstitial: "ca-app-pub-3527173535512943/5269070634",
+  },
+  // Android app id: android/app/build.gradle, manifestPlaceholders
+  // (release = real, debug = Google's test id). Keep the three in step.
+  android: {
+    banner: "ca-app-pub-3527173535512943/5490881150",
+    interstitial: "ca-app-pub-3527173535512943/9173754104",
+  },
 };
+const REAL = REAL_BY_PLATFORM[Capacitor.getPlatform()] || { banner: "" };
 
 const UNITS = LIVE && REAL.banner ? REAL : TEST;
 const isTesting = !LIVE;
@@ -94,11 +110,14 @@ async function whenActive() {
 
 /**
  * Ask App Tracking Transparency, if the system has not already been
- * answered. The prompt can only be shown once per install — after
+ * answered. iOS only: Android has no ATT, and the plugin reports
+ * "authorized" there, so personalisation on Android is governed by the
+ * UMP consent above alone (the SDK reads the TCF answer itself). The prompt can only be shown once per install — after
  * that iOS returns the stored answer, so asking again is a no-op.
  * Resolves true only for "authorized".
  */
 async function trackingAllowed(AdMob) {
+  if (Capacitor.getPlatform() !== "ios") return true;
   let { status } = await AdMob.trackingAuthorizationStatus();
   for (let attempt = 0; status === "notDetermined" && attempt < 2; attempt++) {
     await whenActive();

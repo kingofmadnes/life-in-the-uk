@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from "react";
+import { Capacitor } from "@capacitor/core";
 import * as store from "../storekit.js";
+
+// The restore miss names whichever store account answered.
+const NONE_KEY = Capacitor.getPlatform() === "android" ? "pwNoneG" : "pwNone";
 
 /* The unlock screen. Renders inside the app's .uk root, so it picks up the
    app's own tokens and dark-mode toggle rather than carrying a second copy
@@ -52,7 +56,7 @@ export default function Paywall({ t, onClose, onUnlocked }) {
       onUnlocked();
       return;
     }
-    setMsg(t("pwNone"));
+    setMsg(t(NONE_KEY));
     setBusy("");
   };
 

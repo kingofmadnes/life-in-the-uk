@@ -1,9 +1,14 @@
 /* ============================================================
    STOREKIT BRIDGE
 
-   Thin JS side of the local Swift plugin in
-   ios/App/App/StoreKitPlugin.swift. One non-consumable unlock:
-   bought once for £3.99, kept for good.
+   Thin JS side of the local native plugin registered as "StoreKit":
+     iOS      ios/App/App/StoreKitPlugin.swift (StoreKit 2)
+     Android  android/app/src/main/java/com/kingofmadnes/lifeintheuk/
+              StoreKitPlugin.java (Google Play Billing)
+   Both expose the same four methods with the same result shapes, so
+   everything above this file is platform-blind. One non-consumable
+   unlock, same product id on both stores: bought once for £3.99,
+   kept for good.
 
    Every method resolves rather than throws: a study app should never
    lose a screen because the store was unreachable. The caller decides

@@ -33,12 +33,12 @@ export default function PrivacyPolicy({ onBack }) {
 
           <h3>Advertising (AdMob)</h3>
           <ul>
-            <li>Advertising ID (IDFA)</li>
+            <li>Advertising ID (IDFA on iPhone, Advertising ID on Android)</li>
             <li>Device information</li>
             <li>Ad interaction data</li>
           </ul>
 
-          <h3>Payments (Apple StoreKit)</h3>
+          <h3>Payments (Apple App Store / Google Play)</h3>
           <ul>
             <li>Purchase history</li>
             <li>Purchase status (whether the one-off unlock is owned)</li>
@@ -65,14 +65,17 @@ export default function PrivacyPolicy({ onBack }) {
           <p>Ad serving. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></p>
 
           <h3>Apple App Store</h3>
-          <p>Payment processing. <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">Privacy Policy</a></p>
+          <p>Payment processing on iPhone. <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">Privacy Policy</a></p>
+
+          <h3>Google Play</h3>
+          <p>Payment processing on Android. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></p>
         </section>
 
         <section>
           <h2>Your Rights</h2>
           <ul>
             <li>Delete your account in the app (Settings → Account → Delete)</li>
-            <li>Opt out of personalized ads in iOS Settings</li>
+            <li>Opt out of personalized ads in iOS Settings, or delete your Advertising ID in Android Settings</li>
             <li>Contact us with any questions</li>
           </ul>
         </section>
