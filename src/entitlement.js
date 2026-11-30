@@ -39,16 +39,25 @@ const isNative = Capacitor.isNativePlatform();
 
 export { stateFor, pathOpenFor, adsOnFor };
 
-/* The one account that gets everything free, forever — no ads, path
-   always open, regardless of what StoreKit reports. Kept to exactly
-   one address on purpose: every entry here is a permanent free
-   account that no purchase check can ever see, so this must never
-   grow into a shared testers list. */
-const OWNER_EMAIL = "cccvhmd2001@gmail.com";
+/* Accounts that get everything free, forever — no ads, path always
+   open, regardless of what the store reports. Kept deliberately short:
+   every entry here is a permanent free account that no purchase check
+   can ever see, so this must never grow into a shared testers list.
+
+     owner     the developer's own account
+     reviewer  Google Play review's login for the paid content. Its
+               domain is the reserved .invalid TLD, so no one can own
+               the inbox and take the account over by password reset.
+               Do NOT give it to App Review: Apple must see the paywall
+               and the purchase (guest mode), or the build is rejected. */
+const PREMIUM_EMAILS = [
+  "cccvhmd2001@gmail.com",                 // owner
+  "playreview@lifeintheuk-review.invalid", // Google Play reviewer
+];
 
 function isOwner() {
   const user = auth && auth.currentUser;
-  return Boolean(user && user.email === OWNER_EMAIL);
+  return Boolean(user && PREMIUM_EMAILS.includes(user.email));
 }
 
 /**
