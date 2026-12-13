@@ -157,16 +157,13 @@ Updated 2026-12-13.
       301-redirects to `settlecitizen.app/*`.
 - [x] **Deployed** (gh-pages `c63059b`). The stray `/public/*.html` copies are
       kept, refreshed, in case a store listing links to them.
-- [ ] **DNS (owner, Namecheap): not done yet.** The domain still points at
-      Namecheap's parking page (`192.64.119.110`), so the site and the old
-      github.io links are unreachable until this is done. `.app` is HSTS-preloaded,
-      so browsers only load it over HTTPS. Under Advanced DNS, remove the parking
-      records and add:
-      - `A @` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-      - `AAAA @` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-      - `CNAME www` → `kingofmadnes.github.io.`
-- [ ] **Enforce HTTPS** after DNS resolves and GitHub issues the certificate
-      (Settings → Pages, or `PUT …/pages` with `https_enforced=true`).
+- [x] **DNS done** (Namecheap: GitHub Pages A/AAAA records, `www` CNAME).
+- [x] **HTTPS live and enforced** (2026-12-13). The certificate covers
+      `settlecitizen.app` and `www`, auto-renews, and currently expires
+      2027-03-13. It was only issued after clearing and re-setting the custom
+      domain. `/`, `/privacy.html`, `/support.html`, `/app-ads.txt` and
+      `/delete-account.html` all return 200. http, www and the old github.io
+      links 301 to `https://settlecitizen.app/...`.
 - [ ] **Firebase authorized domains:** add `settlecitizen.app` (Authentication →
       Settings), or Google sign-in on the website fails.
 - [ ] **Update store URLs** (privacy, support, account deletion, marketing) in
