@@ -57,13 +57,13 @@ p, ul, ol { margin: 0 0 1rem; }
 li { margin-bottom: .3rem; }
 
 .facts {
-  border-left: 4px solid var(--red);
+  border: 1.5px dashed var(--fold);
   background: var(--manila);
   padding: .9rem 1.1rem .4rem;
-  border-radius: 0 4px 4px 0;
+  border-radius: 4px;
   margin: 1.25rem 0 1.5rem;
 }
-.facts h2 { margin-top: 0; font-size: 19px; }
+.facts h2 { margin-top: 0; font-size: 19px; color: var(--red); }
 
 table { width: 100%; border-collapse: collapse; margin: 0 0 1.25rem; font-size: 16px; }
 th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--fold); vertical-align: top; }
