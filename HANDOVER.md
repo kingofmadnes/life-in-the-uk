@@ -164,6 +164,17 @@ Updated 2026-12-13.
       domain. `/`, `/privacy.html`, `/support.html`, `/app-ads.txt` and
       `/delete-account.html` all return 200. http, www and the old github.io
       links 301 to `https://settlecitizen.app/...`.
+- [x] **Fallback user site `kingofmadnes.github.io`** (separate public repo
+      `kingofmadnes/kingofmadnes.github.io`, Pages from `main`, no custom domain).
+      The iOS App Store listing still uses github.io URLs, so AdMob's crawler
+      looks for `https://kingofmadnes.github.io/app-ads.txt` at the host root.
+      This repo serves that file (same publisher line) and an `index.html` that
+      redirects to `https://settlecitizen.app/`. `/life-in-the-uk/*` is still
+      served by this repo's Pages and keeps redirecting to settlecitizen.app.
+      **Once the next iOS version switches the listing URLs to settlecitizen.app,
+      leave this repo in place as a fallback.** Don't delete it: old links and
+      cached crawler entries may still use it. Update its app-ads.txt too if the
+      publisher line ever changes.
 - [ ] **Firebase authorized domains:** add `settlecitizen.app` (Authentication →
       Settings), or Google sign-in on the website fails.
 - [ ] **Update store URLs** (privacy, support, account deletion, marketing) in
