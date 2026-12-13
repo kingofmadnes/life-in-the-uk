@@ -18,6 +18,9 @@ import '@fontsource/plus-jakarta-sans/latin-ext-800.css'
 import LifeInTheUK from './LifeInTheUK.jsx'
 import AuthGate from './auth/AuthGate.jsx'
 import './native.js'
+import { startWebAds } from './ads/webAds.js'
+
+startWebAds()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -147,8 +147,9 @@ All 109 tests, the web build, the iOS build and `npx cap sync ios` pass.
 Updated 2026-12-13.
 
 - [x] **The site moved to the domain root.** GitHub Pages serves the `gh-pages`
-      branch at `settlecitizen.app`. Build with a plain `npm run build` (base `/`).
-      Do **not** pass `--base=/life-in-the-uk/` any more. Native builds always
+      branch at `settlecitizen.app`. Deploy the **website** with `npm run build:web`
+      (base `/`, adds AdSense, see below). Do **not** pass `--base=/life-in-the-uk/`
+      any more. Native builds always
       used `/`, so Capacitor is unchanged.
 - [x] **`public/CNAME`** (`settlecitizen.app`) and **`public/app-ads.txt`** ship
       in every build, so each deploy keeps them at the root of `gh-pages`.
@@ -175,6 +176,35 @@ Updated 2026-12-13.
       leave this repo in place as a fallback.** Don't delete it: old links and
       cached crawler entries may still use it. Update its app-ads.txt too if the
       publisher line ever changes.
+- [x] **AdSense on the website** (2026-12-13, publisher `ca-pub-3527173535512943`):
+      - `public/ads.txt` holds the same line as `app-ads.txt`. Both return 200 at
+        `https://settlecitizen.app/`.
+      - The AdSense `<script>` tag is in the `<head>` of marketing, support,
+        privacy and delete-account (static, in `public/`).
+      - `index.html` gets the tag **only in the web build** (`npm run build:web`,
+        i.e. `--mode web`, through `adsenseForWeb` in `vite.config.js`). The
+        plain `npm run build` is what `npx cap sync` copies into iOS and Android,
+        and it has no AdSense tag. **After deploying the website, run a plain
+        `npm run build` before any `cap sync`**, or the native apps would load
+        AdSense.
+      - Premium accounts: the tag starts with `pauseAdRequests=1`.
+        `src/ads/webAds.js` resumes requests only after Firebase reports who is
+        signed in and the account is not premium (`isPremiumAccount` in
+        `src/entitlement.js`, the same list native treats as "paid"). For premium
+        accounts the script file still downloads (the tag has to be in the HTML
+        for verification), but no ad requests are made, and the `no-ads` class
+        hides anything already shown. This was checked in Chrome: a paused page
+        makes no `/pagead/ads` request; a signed-out one does.
+      - **Gap:** the web can't see an App Store or Play purchase (the unlock
+        belongs to the Apple ID or Google account, not Firebase), so people who
+        bought the unlock still get ads on the website.
+      - The privacy policy now covers AdSense on the website (it used to say the
+        website had no ads); last updated 13 December 2026.
+- [ ] **AdSense consent (owner):** UK and EEA visitors need a Google-certified
+      consent banner for personalised ads. Turn on AdSense → Privacy & messaging
+      → European regulations message; it runs through the same tag, with no code
+      change. Auto ads (or ad units) also have to be switched on in AdSense
+      before any ads appear.
 - [ ] **Firebase authorized domains:** add `settlecitizen.app` (Authentication →
       Settings), or Google sign-in on the website fails.
 - [ ] **Update store URLs** (privacy, support, account deletion, marketing) in

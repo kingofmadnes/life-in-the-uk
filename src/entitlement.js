@@ -60,6 +60,11 @@ function isOwner() {
   return Boolean(user && PREMIUM_EMAILS.includes(user.email));
 }
 
+/* The website has no store to ask, so the premium accounts above are the
+   only "paid" users it can recognise. src/ads/webAds.js uses this to keep
+   AdSense off for them. */
+export const isPremiumAccount = isOwner;
+
 /**
  * Work out the current state. The owner account outranks the store
  * entirely — checked first so it never waits on a network call — and
