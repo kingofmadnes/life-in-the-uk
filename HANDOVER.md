@@ -88,8 +88,9 @@ All 109 tests, the web build, the iOS build and `npx cap sync ios` pass.
       is in Settings → Restore purchase; unofficial, not affiliated with the Home
       Office; guest mode works without an account. Reply to the rejection in
       App Review saying the subscription references were removed.
-- [ ] **Support URL and privacy policy URL** point at the published pages
-      (redeploy the web build so the reworded support page is live).
+- [ ] **Support URL and privacy policy URL** point at the published pages:
+      `https://settlecitizen.app/support.html` and `/privacy.html` (the old
+      github.io URLs redirect there; see section 6).
 - [ ] **Archive** build 2 in Xcode → upload → select it on the version → submit.
 
 ### AdMob / ATT
@@ -106,7 +107,12 @@ All 109 tests, the web build, the iOS build and `npx cap sync ios` pass.
 - [ ] **ATT on iOS 27 (iPhone and iPad): not tested.** This Mac only has Xcode
       26.3 (iOS 26.2 SDK, iOS 26.3 simulators). Needs Xcode 27 or a real device
       on iOS 27.
-- [ ] **app-ads.txt** and **linking the store listing in AdMob** after launch.
+- [x] **app-ads.txt** is published at `https://settlecitizen.app/app-ads.txt`
+      (`public/app-ads.txt`, publisher `pub-3527173535512943`). It goes live
+      once the DNS step in section 6 is done. Then set the developer website to
+      `https://settlecitizen.app` in App Store Connect and Play Console so AdMob
+      can find the file.
+- [ ] **Link the store listing in AdMob** after launch.
 
 ---
 
@@ -133,3 +139,35 @@ All 109 tests, the web build, the iOS build and `npx cap sync ios` pass.
 - [ ] **iOS 27 testing** needs Xcode 27 or an iOS 27 device.
 - [ ] **Store listing, screenshots and privacy labels:** checked for subscription
       wording and complete? Not visible from the repo.
+
+---
+
+## 6. Website and custom domain (settlecitizen.app)
+
+Updated 2026-12-13.
+
+- [x] **The site moved to the domain root.** GitHub Pages serves the `gh-pages`
+      branch at `settlecitizen.app`. Build with a plain `npm run build` (base `/`).
+      Do **not** pass `--base=/life-in-the-uk/` any more. Native builds always
+      used `/`, so Capacitor is unchanged.
+- [x] **`public/CNAME`** (`settlecitizen.app`) and **`public/app-ads.txt`** ship
+      in every build, so each deploy keeps them at the root of `gh-pages`.
+- [x] **Pages custom domain set** through the REST API (`PUT /repos/kingofmadnes/life-in-the-uk/pages`,
+      `cname=settlecitizen.app`). `kingofmadnes.github.io/life-in-the-uk/*` now
+      301-redirects to `settlecitizen.app/*`.
+- [x] **Deployed** (gh-pages `c63059b`). The stray `/public/*.html` copies are
+      kept, refreshed, in case a store listing links to them.
+- [ ] **DNS (owner, Namecheap): not done yet.** The domain still points at
+      Namecheap's parking page (`192.64.119.110`), so the site and the old
+      github.io links are unreachable until this is done. `.app` is HSTS-preloaded,
+      so browsers only load it over HTTPS. Under Advanced DNS, remove the parking
+      records and add:
+      - `A @` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+      - `AAAA @` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+      - `CNAME www` → `kingofmadnes.github.io.`
+- [ ] **Enforce HTTPS** after DNS resolves and GitHub issues the certificate
+      (Settings → Pages, or `PUT …/pages` with `https_enforced=true`).
+- [ ] **Firebase authorized domains:** add `settlecitizen.app` (Authentication →
+      Settings), or Google sign-in on the website fails.
+- [ ] **Update store URLs** (privacy, support, account deletion, marketing) in
+      App Store Connect and Play Console to `https://settlecitizen.app/...`.
