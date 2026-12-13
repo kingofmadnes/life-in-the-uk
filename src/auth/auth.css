@@ -441,3 +441,4 @@ body:has(.uk[data-dark="1"]) .acct-signout {
 body:has(.uk[data-dark="1"]) .acct-warn { color: #9aa5b4; }
 body:has(.uk[data-dark="1"]) .acct-err { color: #ff5c5c; }
 body:has(.uk[data-dark="1"]) .acct-danger-link { color: #ff5c5c; }
+.auth-foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

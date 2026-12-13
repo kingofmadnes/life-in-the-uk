@@ -6,6 +6,7 @@ import {
   signInWithPopup,
   updateProfile,
 } from "firebase/auth";
+import { Capacitor } from "@capacitor/core";
 import { auth, googleProvider } from "../firebase.js";
 
 /* Firebase auth error codes → wording a person can act on. */
@@ -353,6 +354,11 @@ export default function AuthScreen({ configError = false, onGuest }) {
               Your progress stays on this device. You can sign in later to keep it safe.
             </p>
           </div>
+        )}
+        {!Capacitor.isNativePlatform() && (
+          <p className="auth-foot">
+            <a href="/guide/">Life in the UK study guide</a> · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a>
+          </p>
         )}
       </form>
     </div>

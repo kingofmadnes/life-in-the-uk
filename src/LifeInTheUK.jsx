@@ -3934,6 +3934,7 @@ function Settings({ profile, setProfile, dark, setDark, lang, setLang, subs, set
         Question bank: {QUESTIONS.length} questions and {FLASHCARDS.length} flashcards written from
         Life in the United Kingdom: A Guide for New Residents (3rd edition), the official Home Office handbook.
         This app is a study aid and is not affiliated with the Home Office.
+        {" "}Free study guide: <a href="https://settlecitizen.app/guide/" target="_blank" rel="noopener">settlecitizen.app/guide</a>
       </p>
     </div>
   );

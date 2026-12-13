@@ -205,6 +205,26 @@ Updated 2026-12-13.
       → European regulations message; it runs through the same tag, with no code
       change. Auto ads (or ad units) also have to be switched on in AdSense
       before any ads appear.
+- [x] **Study guide at `/guide/`** (2026-12-13), for AdSense approval and search
+      traffic. 13 static pages, about 11,800 words. All written from the
+      handbook notes and question bank in this repo; the test format page was
+      checked against gov.uk on 2026-12-13.
+      - **Source lives in `scripts/guide/`**: `pages/*.html` (one article body
+        each, with a JSON metadata comment on top) and `guide.css`. Run
+        `node scripts/guide/build.mjs`, which writes `public/guide/*.html`,
+        `public/sitemap.xml` and `public/robots.txt` and prints word counts.
+        Commit both the source and the output. The Vite build only copies
+        `public/`; it doesn't run the script. Edit the source, never the
+        generated files.
+      - Each page has its own title and meta description, one `<h1>`, a
+        canonical URL, Open Graph tags and the AdSense tag. There are no manual
+        ad units (Auto ads). The App Store button uses `id6812408995`.
+      - **Linked from** `marketing.html` (hero and footer), the web sign-in screen
+        (web only) and the Settings footer in the app. The four static pages
+        now have canonical tags, because gh-pages also serves copies under
+        `/public/`.
+      - **Re-check** `guide/test-format-and-booking.html` against gov.uk whenever
+        fees or rules change, and update its "Last checked" date.
 - [ ] **Firebase authorized domains:** add `settlecitizen.app` (Authentication →
       Settings), or Google sign-in on the website fails.
 - [ ] **Update store URLs** (privacy, support, account deletion, marketing) in
